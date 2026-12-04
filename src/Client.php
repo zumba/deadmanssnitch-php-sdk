@@ -36,14 +36,14 @@ class Client implements LoggerAwareInterface
      * Constructor.
      *
      * @param string $apiKey
-     * @param \GuzzleHttp\ClientInterface $client
-     * @param \Psr\Log\LoggerInterface $logger
+     * @param \GuzzleHttp\ClientInterface|null $client
+     * @param \Psr\Log\LoggerInterface|null $logger
      * @throws \RuntimeException
      */
     public function __construct(
         $apiKey,
-        ClientInterface $client = null,
-        LoggerInterface $logger = null
+        ?ClientInterface $client = null,
+        ?LoggerInterface $logger = null
     ) {
         if (empty($apiKey)) {
             throw new \RuntimeException('API Key required.');

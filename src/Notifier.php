@@ -28,12 +28,12 @@ class Notifier implements LoggerAwareInterface
     /**
      * Constructor.
      *
-     * @param \GuzzleHttp\ClientInterface $client
-     * @param \Psr\Log\LoggerInterface $logger
+     * @param \GuzzleHttp\ClientInterface|null $client
+     * @param \Psr\Log\LoggerInterface|null $logger
      */
     public function __construct(
-        ClientInterface $client = null,
-        LoggerInterface $logger = null
+        ?ClientInterface $client = null,
+        ?LoggerInterface $logger = null
     ) {
         $this->client = $client ?: new GuzzleClient([
             'base_uri' => static::HOST,

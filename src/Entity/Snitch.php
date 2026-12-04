@@ -107,7 +107,7 @@ class Snitch implements EntityInterface
         ] + $this->entityTraitToArray();
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         return [
             'interval' => (string)$this->interval
